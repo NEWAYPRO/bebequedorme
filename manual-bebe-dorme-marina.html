@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bebê Dorme a Noite Toda — Marina Vasquez</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="O método gentil que faz o seu bebê dormir a noite inteira em até 7 noites — sem deixar chorar e sem culpa. Para mães de bebês de 0 a 3 anos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1c2541;        /* azul-noite profundo */
+  --night-2:#2a3a5e;
+  --lilac:#8a7fd1;        /* lilás suave (calmaria) */
+  --moon:#f6c453;         /* lua dourada */
+  --rose:#ef5d8f;         /* acento quente */
+  --rose-deep:#d83c72;
+  --leaf:#3fae6a;         /* verde CTA */
+  --leaf-deep:#2f9456;
+  --ink:#252433;
+  --cream:#fbf7f2;
+  --cream-2:#f3ecf6;
+  --line:#e7e0ec;
+  --muted:#7c7589;
+  --shadow:0 22px 60px -26px rgba(28,37,65,.55);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;margin:0;font-weight:700}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hl{color:var(--rose-deep)}
+.hl-moon{color:var(--moon)}
+mark{background:linear-gradient(180deg,transparent 55%,var(--moon) 55%);color:inherit;padding:0 .12em;border-radius:2px}
+.center{text-align:center}
+
+/* ---------- top bar ---------- */
+.topbar{
+  background:var(--rose-deep);color:#fff;
+  display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:11px 16px;position:sticky;top:0;z-index:60;
+  font-weight:800;font-size:.86rem;letter-spacing:.02em;
+}
+.topbar .clock{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+.topbar .seg{background:rgba(0,0,0,.26);border-radius:8px;padding:3px 8px;min-width:54px;text-align:center;line-height:1.1}
+.topbar .seg b{font-size:1.05rem;display:block}
+.topbar .seg span{font-size:.56rem;letter-spacing:.08em;opacity:.85}
+.topbar .mini{background:#fff;color:var(--rose-deep);text-decoration:none;font-weight:900;border-radius:999px;padding:7px 16px;font-size:.82rem;white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.cta{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:linear-gradient(180deg,#4bc47d,#2f9456);color:#fff;text-decoration:none;
+  font-weight:900;font-size:1.22rem;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;
+  padding:20px 34px;border-radius:50px;border:0;cursor:pointer;text-align:center;
+  box-shadow:0 14px 30px -12px rgba(47,148,86,.75), inset 0 -3px 0 rgba(0,0,0,.16);
+  transition:transform .14s ease, box-shadow .14s ease; animation:pulsar 1.9s infinite;
+}
+.cta small{font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.cta:hover{transform:translateY(-3px) scale(1.02);color:#fff;text-decoration:none}
+@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.cta-note{font-size:.92rem;color:var(--muted);margin-top:14px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(1000px 480px at 82% -10%, #2a3a5e, transparent 60%),
+    radial-gradient(700px 460px at 8% 110%, #3a2c52, transparent 60%),
+    var(--night);
+  color:#eef0fa;padding:60px 0 48px;overflow:hidden;position:relative;
+}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-block;background:rgba(138,127,209,.22);border:1px solid rgba(138,127,209,.5);color:#d9d2f5;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;color:#fff}
+.hero .lead{font-size:1.1rem;margin-top:18px;color:#cfd3e8;max-width:36ch}
+.checks{list-style:none;padding:0;margin:22px 0 28px}
+.checks li{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px;font-weight:700;font-size:1.02rem;color:#eef0fa}
+.checks li b{color:var(--moon);font-size:1.1rem;flex:none}
+.checks li span{flex:1}
+.trust{font-size:.9rem;color:#aeb3d0;margin-top:14px}
+
+/* moon/cloud card */
+.hero-art{position:relative}
+.sleepcard{
+  background:linear-gradient(160deg,#34416b,#222b49);border:1px solid rgba(255,255,255,.12);
+  border-radius:26px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.sleepcard .moon{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff1c8,var(--moon));box-shadow:0 0 50px 8px rgba(246,196,83,.45);margin:0 auto 8px}
+.sleepcard .zzz{position:absolute;font-family:"Fraunces",serif;font-weight:900;color:rgba(246,196,83,.9)}
+.sleepcard .zzz.z1{font-size:2rem;top:22px;right:34px}
+.sleepcard .zzz.z2{font-size:1.4rem;top:14px;right:18px}
+.sleepcard .zzz.z3{font-size:1rem;top:8px;right:8px}
+.sleepcard h3{color:#fff;text-align:center;font-size:1.35rem;margin:6px 0 18px}
+.nights{display:flex;flex-direction:column;gap:9px}
+.night-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 14px}
+.night-row .n{flex:none;background:var(--lilac);color:#1c2541;font-weight:900;border-radius:8px;width:40px;text-align:center;padding:5px 0;font-size:.82rem}
+.night-row .t{font-weight:700;font-size:.92rem;color:#e6e8f6}
+.night-row .ok{margin-left:auto;color:var(--leaf);font-weight:900}
+.night-foot{margin-top:16px;text-align:center;font-weight:800;color:var(--moon);font-size:.9rem}
+
+/* ---------- sections ---------- */
+section{padding:60px 0}
+.section-title{font-size:clamp(1.7rem,3.6vw,2.5rem);text-align:center;max-width:22ch;margin:0 auto 16px;font-weight:900}
+.section-intro{text-align:center;max-width:60ch;margin:0 auto 36px;color:#544f5e}
+
+/* enemy / mechanism */
+.enemy{background:var(--night);color:#dfe2f3}
+.enemy .section-title{color:#fff}
+.enemy .box{max-width:780px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:32px;font-size:1.08rem}
+.enemy .villain{display:inline-block;background:var(--rose-deep);color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;margin:6px 0 18px;font-size:.9rem;letter-spacing:.02em}
+.enemy .relief{color:var(--moon);font-weight:800}
+
+/* solution */
+.sol .method{display:inline-block;background:var(--lilac);color:#fff;font-family:"Fraunces",serif;font-weight:900;padding:8px 20px;border-radius:14px;font-size:1.15rem;margin:0 auto 22px}
+.sol .box{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:0 14px 40px -28px rgba(28,37,65,.6);font-size:1.08rem}
+.sol .punch{font-weight:800;color:var(--rose-deep)}
+
+/* persona */
+.about{background:var(--cream-2)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:42px;align-items:center}
+.persona-photo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.avatar{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9aef0,var(--lilac));color:#fff;font-family:"Fraunces",serif;font-weight:900;font-size:4.4rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);border:6px solid #fff}
+.avatar-cap{text-align:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+.avatar-cap small{display:block;font-family:"Nunito",sans-serif;font-weight:700;color:var(--muted);font-size:.82rem;margin-top:3px}
+.about h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:16px;font-weight:900}
+.signature{font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;color:var(--lilac);margin-top:6px}
+
+/* before x after */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:920px;margin:0 auto}
+.ba{border-radius:var(--radius);padding:28px}
+.ba h3{font-size:1.25rem;margin-bottom:16px;text-align:center}
+.ba ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.ba li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:1rem}
+.before{background:#312033;border:2px solid #5a3550;color:#ecd9e6}
+.before h3{color:#ff9ec2}
+.after{background:#eaf6ee;border:2px solid var(--leaf)}
+.after h3{color:var(--leaf-deep)}
+
+/* learn list */
+.learn{background:var(--night);color:#e6e8f6}
+.learn .section-title{color:#fff}
+.learn-box{max-width:760px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px 34px}
+.learn-box .sub{font-weight:800;color:var(--moon);margin-bottom:18px;text-align:center}
+.learn-list{list-style:none;padding:0;margin:0;columns:2;column-gap:30px}
+.learn-list li{break-inside:avoid;display:flex;gap:10px;margin-bottom:12px;font-weight:600;font-size:.98rem}
+.learn-list li b{color:var(--leaf);flex:none}
+
+/* for whom */
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:920px;margin:0 auto}
+.who{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 12px 36px -28px rgba(28,37,65,.6)}
+.who h3{font-size:1.15rem;color:var(--rose-deep);margin-bottom:10px}
+.who p{margin:0;font-size:.98rem;color:#544f5e}
+
+/* offer */
+.offer{background:linear-gradient(180deg,var(--night),#2a2148);color:#e6e8f6}
+.offer .section-title{color:#fff}
+.price-box{max-width:560px;margin:0 auto;background:#fff;color:var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.price-head{background:var(--rose-deep);color:#fff;text-align:center;padding:15px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.86rem}
+.stack{padding:8px 26px}
+.stack .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-weight:600;font-size:.96rem}
+.stack .row:last-child{border-bottom:0}
+.stack .v{font-weight:800;white-space:nowrap}
+.stack .v.strike{text-decoration:line-through;color:var(--muted)}
+.stack .v.free{color:var(--leaf-deep)}
+.warn{max-width:560px;margin:16px auto 0;background:rgba(246,196,83,.14);border:1px solid rgba(246,196,83,.4);border-radius:14px;padding:14px 18px;text-align:center;font-weight:800;color:#f6d98a;font-size:.95rem}
+.total{background:var(--cream-2);text-align:center;padding:26px 20px}
+.total .was{color:var(--muted);font-weight:700}
+.total .now{font-family:"Fraunces",serif;font-size:3.4rem;font-weight:900;color:var(--rose-deep);line-height:1;margin:4px 0}
+.total .inst{font-weight:800}
+.total .save{display:inline-block;background:var(--moon);color:#3a2a10;font-weight:900;padding:6px 16px;border-radius:999px;margin-top:12px;font-size:.92rem}
+.mini-timer{max-width:560px;margin:18px auto 0;text-align:center;color:#cfd3e8;font-weight:800}
+.mini-timer .clock{display:inline-flex;gap:8px;margin-top:8px;justify-content:center}
+.mini-timer .seg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px 12px;min-width:60px}
+.mini-timer .seg b{font-size:1.4rem;display:block;font-variant-numeric:tabular-nums}
+.mini-timer .seg span{font-size:.6rem;letter-spacing:.1em;opacity:.8}
+.offer-cta{text-align:center;margin-top:28px}
+.decline{display:block;text-align:center;margin-top:16px;color:#9aa0c2;font-size:.92rem;text-decoration:underline}
+
+/* guarantee */
+.guar{text-align:center}
+.guar .seal{width:150px;height:150px;border-radius:50%;background:var(--leaf);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 22px;font-family:"Fraunces",serif;font-weight:900;line-height:1;box-shadow:0 18px 40px -18px rgba(47,148,86,.8);border:5px solid #fff}
+.guar .seal .big{font-size:2.8rem}
+.guar .seal .sm{font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-top:5px}
+.guar p{max-width:640px;margin:0 auto 1em;color:#544f5e}
+.guar .kicker{font-weight:800;color:var(--rose-deep)}
+
+/* faq */
+.faq{background:var(--cream-2)}
+.faq-list{max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:800;font-size:1.04rem;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;color:var(--rose-deep);font-weight:700;line-height:1}
+details[open] summary::after{content:"–"}
+details .a{padding:0 22px 20px;color:#544f5e}
+
+footer{background:var(--night);color:#9aa0c2;text-align:center;padding:40px 20px;font-size:.84rem}
+footer .nutri{color:#fff;font-family:"Fraunces",serif;font-weight:700;font-size:1.1rem;margin-bottom:10px}
+
+@media (max-width:880px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:32px}
+  .hero-art{order:-1;max-width:420px;margin:0 auto}
+  .ba-grid,.who-grid{grid-template-columns:1fr}
+  .learn-list{columns:1}
+  .persona-photo{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.cta{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR + TIMER ===== -->
+<div class="topbar">
+  🔥 A oferta expira em:
+  <span class="clock" id="topClock">
+    <span class="seg"><b id="t-h">00</b><span>HORAS</span></span>
+    <span class="seg"><b id="t-m">00</b><span>MIN</span></span>
+    <span class="seg"><b id="t-s">00</b><span>SEG</span></span>
+  </span>
+  <a class="mini" href="#oferta">Garantir agora →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <svg class="stars" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#fff">
+      <circle cx="120" cy="90" r="1.6"/><circle cx="300" cy="60" r="1.2"/><circle cx="520" cy="120" r="2"/>
+      <circle cx="760" cy="70" r="1.4"/><circle cx="980" cy="140" r="1.8"/><circle cx="1080" cy="60" r="1.2"/>
+      <circle cx="200" cy="220" r="1.2"/><circle cx="640" cy="250" r="1.6"/><circle cx="1120" cy="240" r="1.4"/>
+      <circle cx="60" cy="380" r="1.4"/><circle cx="420" cy="420" r="1.2"/><circle cx="900" cy="400" r="1.6"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Para mães de bebês de 0 a 3 anos</span>
+      <h1>Faça o seu bebê dormir a <span class="hl-moon">noite inteira</span> em até 7 noites — <span style="color:#fff">sem deixar chorar</span> e sem culpa</h1>
+      <p class="lead">O método gentil que ensina o seu bebê a dormir sozinho no berço, emendando os ciclos sem te chamar de madrugada. Feito com <b>muito amor</b>, pra sua maternidade ficar leve de novo.</p>
+      <ul class="checks">
+        <li><b>✓</b><span>Seu bebê dormindo a noite toda <b>já nas primeiras noites</b></span></li>
+        <li><b>✓</b><span>Sem nenhum método de choro — nada de abandono</span></li>
+        <li><b>✓</b><span>Passo a passo pronto, do recém-nascido aos 3 anos</span></li>
+        <li><b>✓</b><span>Acesso imediato e garantia de 7 dias</span></li>
+      </ul>
+      <a class="cta" href="#oferta"><small>Acesso imediato</small>QUERO DORMIR A NOITE INTEIRA</a>
+      <p class="trust">✓ +9.000 famílias já aplicaram · ✓ Sem choro · ✓ Acesso na hora</p>
+    </div>
+    <div class="hero-art">
+      <div class="sleepcard">
+        <span class="zzz z3">z</span><span class="zzz z2">z</span><span class="zzz z1">Z</span>
+        <div class="moon"></div>
+        <h3>As primeiras 7 noites</h3>
+        <div class="nights">
+          <div class="night-row"><span class="n">N1</span><span class="t">Removendo o 1º apoio de sono</span><span class="ok">✓</span></div>
+          <div class="night-row"><span class="n">N3</span><span class="t">Ciclos começam a emendar sozinhos</span><span class="ok">✓</span></div>
+          <div class="night-row"><span class="n">N5</span><span class="t">Bem menos despertares de madrugada</span><span class="ok">✓</span></div>
+          <div class="night-row"><span class="n">N7</span><span class="t">Bebê dormindo a noite toda no berço</span><span class="ok">✓</span></div>
+        </div>
+        <div class="night-foot">🌙 Camada por camada, sem nunca se sentir largado</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== INIMIGO / MECANISMO DO PROBLEMA ===== -->
+<section class="enemy">
+  <div class="wrap">
+    <h2 class="section-title">Por que seu bebê acorda de hora em hora — a verdade que ninguém te contou</h2>
+    <div class="box">
+      <p>Você provavelmente já se culpou. Já ouviu que “pegou muito no colo”, que o bebê está “manhoso”, que era só “deixar chorar que passa”. <b>Nada disso é verdade.</b></p>
+      <p class="center"><span class="villain">O verdadeiro vilão: a associação de sono</span></p>
+      <p>O sono do bebê funciona em ciclos de mais ou menos 50 minutos. No fim de cada ciclo, <b>todo bebê desperta um pouquinho</b> — isso é normal, todo ser humano faz.</p>
+      <p>A diferença é: o bebê que dorme a noite toda sabe emendar o próximo ciclo sozinho. O seu não sabe — porque aprendeu a depender de um <b>apoio externo</b> pra isso: o peito, o colo, o ninar, a mamadeira. Aí, toda vez que um ciclo acaba, ele precisa do apoio de novo. E te chama. A noite inteira.</p>
+      <p class="relief" style="margin-bottom:0">O seu bebê não está quebrado. E você não fez nada de errado. Só ninguém te ensinou a remover o apoio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUÇÃO / MECANISMO ===== -->
+<section class="sol center">
+  <div class="wrap">
+    <h2 class="section-title">Existe um caminho entre “deixar chorar” e “aguentar acordada pra sempre”</h2>
+    <div class="method">Método Sono em Camadas</div>
+    <div class="box" style="text-align:left">
+      <p>Te empurraram só dois caminhos. O primeiro é o <b>“deixa chorar”</b> — largar o bebê sozinho no quarto até cansar. Seu coração não aceita isso. O meu também não. O segundo é <b>“espera passar, é fase”</b>. Só que você já espera há meses. E não passou.</p>
+      <p><span class="punch">Existe um terceiro caminho.</span> Em vez de cortar o apoio de uma vez — que é o choro — a gente remove ele <b>em camadas</b>, devagar, respeitando a janela de sono e o ritmo do seu bebê. Não é abandonar. É ensinar. Camada por camada, seu filho aprende a se acalmar e a emendar os ciclos sozinho, no berço dele, <b>sem nunca se sentir largado.</b></p>
+      <p style="margin-bottom:0"><b>Na média, em 5 a 7 noites já dá pra ver a diferença.</b></p>
+    </div>
+    <div class="offer-cta"><a class="cta" href="#oferta"><small>Sem risco · 7 dias de garantia</small>QUERO COMEÇAR HOJE</a></div>
+  </div>
+</section>
+
+<!-- ===== PERSONA ===== -->
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="persona-photo">
+      <div class="avatar">MV</div>
+      <div class="avatar-cap">Marina Vasquez<small>Consultora do sono infantil</small></div>
+    </div>
+    <div>
+      <h2>Quem está te falando isso</h2>
+      <p>Meu nome é <span class="hl">Marina Vasquez</span> e eu vivo e respiro sono de bebê há anos. Estudei a fundo como funciona o sono nos primeiros anos de vida — as rotinas, os horários, o que acalma e o que atrapalha — e transformei tudo num método.</p>
+      <p>Já acompanhei <b>mais de 9 mil famílias</b> que chegaram até mim esgotadas, sem dormir há meses, achando que aquilo nunca ia acabar. E viram a virada acontecer dentro de casa.</p>
+      <p>Foi dessa vivência que nasceu o <b>Manual do Bebê que Dorme</b>: um sistema prático, com rotina, estímulos certos pra cada fase e técnicas pra construir um sono saudável — do jeito leve, <b>sem método de choro e sem culpa.</b></p>
+      <p class="signature">— e agora esse caminho pode ser o seu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANTES x DEPOIS ===== -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title">A diferença que essas 7 noites fazem na sua casa</h2>
+    <div class="ba-grid">
+      <div class="ba before">
+        <h3>Como é a vida HOJE</h3>
+        <ul>
+          <li>🌙 Acorda de madrugada várias vezes, toda noite, por causa dos despertares</li>
+          <li>🌙 O bebê só dorme no colo ou no peito — e desperta no segundo que encosta no berço</li>
+          <li>🌙 Você vive exausta, sem energia pra nada além de sobreviver ao dia</li>
+          <li>🌙 A maternidade vira um peso e a casa inteira fica cansada e estressada</li>
+        </ul>
+      </div>
+      <div class="ba after">
+        <h3>Como fica DEPOIS</h3>
+        <ul>
+          <li>☀️ Seu bebê aprende a dormir com autonomia, no berço dele</li>
+          <li>☀️ As sonecas ficam tranquilas e sem aquela briga toda</li>
+          <li>☀️ Você e o bebê dormem noites inteiras, com muito menos despertares</li>
+          <li>☀️ A maternidade vira leve e você recupera tempo pra você</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== O QUE VOCÊ RECEBE ===== -->
+<section class="learn">
+  <div class="wrap">
+    <h2 class="section-title">O que você vai aprender no Manual</h2>
+    <div class="learn-box">
+      <p class="sub">E-book completo + vídeo-aulas práticas, do recém-nascido até os 3 anos</p>
+      <ul class="learn-list">
+        <li><b>✓</b>Por que seu bebê acorda tanto (os fundamentos do sono)</li>
+        <li><b>✓</b>Como organizar as sonecas do dia</li>
+        <li><b>✓</b>Como construir um sono noturno de verdade</li>
+        <li><b>✓</b>Todas as tabelas: janela de sono, mamadas e nº de sonecas por idade</li>
+        <li><b>✓</b>Horário certo pra dormir e acordar</li>
+        <li><b>✓</b>Educação e reeducação do sono</li>
+        <li><b>✓</b>Como atravessar os saltos de desenvolvimento sem perder a rotina</li>
+        <li><b>✓</b>Como tirar as associações (peito, mamadeira, colo, ninar, presença)</li>
+        <li><b>✓</b>Como sair da cama compartilhada com calma</li>
+        <li><b>✓</b>Como fazer o desmame noturno e o diurno</li>
+        <li><b>✓</b>E muito mais…</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARA QUEM É ===== -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Pra quem é o Manual do Bebê que Dorme?</h2>
+    <div class="who-grid">
+      <div class="who"><h3>✔ Gestantes</h3><p>Que querem aprender tudo sobre o sono antes do bebê nascer — e começar a maternidade sem o caos das madrugadas viradas.</p></div>
+      <div class="who"><h3>✔ Mães de bebês de 0 a 6 meses</h3><p>Que querem plantar bons hábitos de sono desde o começo. Seu bebê cresce já dormindo na hora certa.</p></div>
+      <div class="who"><h3>✔ Mães de crianças de 7 meses a 3 anos</h3><p>Se seu filho já passou dos 6 meses e ainda não dorme direito, o manual mostra exatamente o que fazer pra parar de sofrer com os despertares.</p></div>
+      <div class="who"><h3>✔ Pais que querem ensinar com amor</h3><p>No meu método não tem abandono. Tem autonomia ensinada com carinho e respeito ao tempo da criança.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFERTA ===== -->
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <h2 class="section-title">Veja tudo o que você leva hoje</h2>
+    <div class="price-box">
+      <div class="price-head">Stack de valor</div>
+      <div class="stack">
+        <div class="row"><span>📘 Manual do Bebê que Dorme (e-book + vídeo-aulas)</span><span class="v strike">R$197</span></div>
+        <div class="row"><span>🎁 Bônus 1: Rotinas Prontas de 0 a 4 anos</span><span class="v strike">R$47</span></div>
+        <div class="row"><span>🎁 Bônus 2: Protocolo da Madrugada (o que fazer às 3h)</span><span class="v free">GRÁTIS</span></div>
+        <div class="row"><span>🎁 Bônus 3: SOS Saltos de Desenvolvimento</span><span class="v free">GRÁTIS</span></div>
+        <div class="row"><span>🔓 Área de membros + suporte com a Marina</span><span class="v strike">R$97</span></div>
+        <div class="row"><span>Valor total</span><span class="v strike">R$465</span></div>
+      </div>
+    </div>
+    <div class="warn">⚠️ Essa condição é só nesta página. Quando o tempo acabar, o preço volta pro valor cheio.</div>
+    <div class="total" style="max-width:560px;margin:18px auto 0;border-radius:var(--radius)">
+      <div class="was">⏳ Sua oferta com desconto expira em breve</div>
+      <div style="font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--rose-deep);margin-top:6px">De R$465 por apenas</div>
+      <div class="now">R$69,77</div>
+      <div class="inst">ou 12x de R$6,98 · acesso imediato</div>
+      <div class="save">Mais de R$395 de desconto agora</div>
+    </div>
+    <div class="mini-timer">
+      Essa condição expira em:
+      <span class="clock">
+        <span class="seg"><b id="t2-h">00</b><span>HORAS</span></span>
+        <span class="seg"><b id="t2-m">00</b><span>MIN</span></span>
+        <span class="seg"><b id="t2-s">00</b><span>SEG</span></span>
+      </span>
+    </div>
+    <div class="offer-cta">
+      <a class="cta" href="COLOCAR_LINK_CHECKOUT_AQUI"><small>Pagamento 100% seguro</small>SIM! QUERO MINHAS NOITES DE VOLTA</a>
+      <a class="decline" href="#oferta">Não, prefiro continuar acordando de hora em hora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GARANTIA ===== -->
+<section class="guar">
+  <div class="wrap">
+    <div class="seal"><span class="big">7</span><span class="sm">dias de<br>garantia</span></div>
+    <h2 class="section-title">Você tem 7 dias de garantia total</h2>
+    <p>Entra, assiste as aulas, aplica por uma semana. Se sentir que não é pra você, é só pedir o reembolso dentro dos 7 dias e devolvo cada centavo.</p>
+    <p class="kicker">O risco de mais uma noite acordada é seu, hoje. O risco do investimento é todo meu.</p>
+    <div class="offer-cta"><a class="cta" href="#oferta"><small>Risco zero</small>QUERO TESTAR SEM RISCO</a></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div class="wrap">
+    <h2 class="section-title">Perguntas que toda mãe faz</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Por quanto tempo eu vou ter acesso?</summary>
+        <div class="a">Você fica com acesso à plataforma com as aulas gravadas por 1 ano inteiro. E o e-book é seu pra sempre: pode baixar e usar pelo resto da vida.</div>
+      </details>
+      <details>
+        <summary>Serve pra bebês e crianças de qualquer idade?</summary>
+        <div class="a">Serve sim. O método funciona do recém-nascido até a criança em idade pré-escolar. Tem orientação pra cada fase.</div>
+      </details>
+      <details>
+        <summary>Em quanto tempo eu vejo resultado?</summary>
+        <div class="a">Depende de cada bebê e dos hábitos que ele já tem. Mas na média, em 5 a 7 noites o bebê já começa a soltar as associações negativas de sono — e aí você já sente a diferença nas noites.</div>
+      </details>
+      <details>
+        <summary>É método de choro?</summary>
+        <div class="a">Não. O Método Sono em Camadas remove os apoios de sono em camadas, respeitando o ritmo do bebê. Não tem abandono nem bebê chorando sozinho no quarto.</div>
+      </details>
+      <details>
+        <summary>Como eu recebo o acesso?</summary>
+        <div class="a">Assim que o pagamento for aprovado, você recebe um e-mail com tudo o que precisa pra acessar, em até 72 horas.</div>
+      </details>
+      <details>
+        <summary>A plataforma é segura?</summary>
+        <div class="a">Total. Usamos uma plataforma segura e confiável. Seu acesso e seus dados ficam 100% seguros.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="nutri">Marina Vasquez · Manual do Bebê que Dorme</div>
+  <div>© 2025 · Todos os direitos reservados.</div>
+</footer>
+
+<script>
+  // Countdown sincronizado (topo + oferta), reinicia ao zerar
+  (function(){
+    var DURATION = 30*60; // 30 minutos
+    var remaining = DURATION;
+    var ids = [
+      ['t-h','t-m','t-s'],
+      ['t2-h','t2-m','t2-s']
+    ];
+    function pad(n){return (n<10?'0':'')+n;}
+    function render(){
+      var h=Math.floor(remaining/3600);
+      var m=Math.floor((remaining%3600)/60);
+      var s=remaining%60;
+      ids.forEach(function(g){
+        var H=document.getElementById(g[0]),M=document.getElementById(g[1]),S=document.getElementById(g[2]);
+        if(H)H.textContent=pad(h); if(M)M.textContent=pad(m); if(S)S.textContent=pad(s);
+      });
+      remaining = remaining>0 ? remaining-1 : DURATION;
+    }
+    render();
+    setInterval(render,1000);
+  })();
+</script>
+
+</body>
+</html>
