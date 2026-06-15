@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/manual-bebe-dorme-marina.html" },
+    { "source": "/(.*)", "destination": "/manual-bebe-dorme-marina.html" }
+  ]
+}
